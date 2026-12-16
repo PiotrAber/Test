@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pl" data-motion="running">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rozłożenie 3D — MSC POESIA | Best Rejs</title>
+  <meta name="description" content="Interaktywna anatomia 3D statku MSC Poesia: rozłożenie wszystkich 13 pokładów pasażerskich w pionie, podział na 4 strefy funkcjonalne, obrót 3D i wysuwanie każdego poziomu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top" data-page="anatomy">
+  <a class="skip-link" href="#main-content">Przejdź do głównej treści</a>
+  <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress"></div></div>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand-link" href="index.html" aria-label="MSC Poesia — strona główna">
+        <svg class="brand-compass compass-ring" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke-dasharray="3 4" opacity="0.7" />
+          <polygon points="32,4 37,27 60,32 37,37 32,60 27,37 4,32 27,27" fill="currentColor" opacity="0.3" />
+          <polygon points="32,10 35,29 54,32 35,35 32,54 29,35 10,32 29,29" stroke="currentColor" />
+          <circle cx="32" cy="32" r="3" fill="currentColor" />
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-title">MSC POESIA</span>
+          <span class="brand-sub" data-i18n="brandTag">BEST REJS · 05.2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Podstrony serwisu MSC Poesia">
+        <a href="anatomia-3d.html" aria-current="page" data-i18n="navAnatomy">Rozłożenie 3D</a>
+        <a href="dane-techniczne.html" data-i18n="navSpecs">Dane tech.</a>
+        <a href="uslugi.html" data-i18n="navServices">Usługi</a>
+        <a href="gastronomia-i-rozrywka.html" data-i18n="navVenues">Gastronomia i SPA</a>
+        <a href="yacht-club.html" data-i18n="navYachtClub">Yacht Club</a>
+        <a href="kabiny.html" data-i18n="navCabins">Kabiny</a>
+        <a href="dostepnosc.html" data-i18n="navAccessibility">Dostępność</a>
+        <a href="plany-pokladow.html" data-i18n="navDecks">Plany pokładów</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="ctrl-pill motion-pill" id="motion-toggle-btn" aria-label="Wstrzymaj lub wznów animacje">
+          <span aria-hidden="true" id="motion-toggle-icon">⏸</span>
+          <span id="motion-toggle-label" data-i18n="pauseMotion">Wstrzymaj ruch</span>
+        </button>
+        <button type="button" class="ctrl-pill lang-pill" id="lang-toggle-btn" aria-label="Zmień język PL / EN">
+          <span id="lang-toggle-label">PL → EN</span>
+        </button>
+        <button type="button" class="ctrl-pill mobile-menu-btn" id="mobile-menu-open" aria-label="Otwórz menu nawigacji">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="anatomy-heading">
+      <div class="page-hero-inner">
+        <div>
+          <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+            <a href="index.html" data-i18n="breadcrumbHome">Start</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="navAnatomy">Rozłożenie 3D</span>
+          </nav>
+          <div class="eyebrow" data-i18n="anatomyEyebrow">INTERAKTYWNA ANATOMIA 3D · 13 POZIOMÓW I 4 STREFY</div>
+          <h1 class="page-hero-title" id="anatomy-heading" data-i18n="anatomyTitle">Rozłożenie MSC Poesia na poziomy</h1>
+          <p class="page-hero-lead" data-i18n="anatomyLead">
+            Zobacz architekturę statku w przestrzennym widoku rozstrzelonym (exploded view): rozsuń wszystkie 13 pokładów pasażerskich w pionie, podziel jednostkę na 4 strefy funkcjonalne, obracaj bryłę w 3D i wysuwaj dowolny pokład jak szufladę.
+          </p>
+        </div>
+        <div class="page-hero-badges">
+          <span class="hero-stat-badge">13 POZIOMÓW (4–16)</span>
+          <span class="hero-stat-badge">4 STREFY FUNKCJONALNE</span>
+          <span class="hero-stat-badge">59,64 m WYSOKOŚCI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-anatomy" id="anatomy" aria-label="Interaktywny model 3D statku">
+      <div class="container">
+        <div class="anatomy-controls-bar">
+          <div class="anatomy-mode-pills" role="group" aria-label="Tryby rozłożenia statku">
+            <button type="button" class="btn btn-primary btn-sm gold-shimmer" id="anatomy-play-btn">
+              <span aria-hidden="true">✦</span>
+              <span id="anatomy-play-label" data-i18n="anatomyAnimateExplode">Animuj rozłożenie</span>
+            </button>
+            <button type="button" class="anatomy-pill-btn" data-explode-mode="assembled" aria-pressed="false" data-i18n="anatomyModeAssembled">Złożony (0%)</button>
+            <button type="button" class="anatomy-pill-btn" data-explode-mode="levels" aria-pressed="true" data-i18n="anatomyModeLevels">13 poziomów (100%)</button>
+            <button type="button" class="anatomy-pill-btn" data-explode-mode="zones" aria-pressed="false" data-i18n="anatomyModeZones">4 strefy funkcjonalne</button>
+          </div>
+
+          <div class="explode-slider-group">
+            <div class="explode-slider-meta">
+              <label for="explode-range-slider" data-i18n="anatomySliderLabel">Stopień rozłożenia statku</label>
+              <output for="explode-range-slider" id="explode-range-output">0%</output>
+            </div>
+            <input type="range" id="explode-range-slider" class="explode-slider" min="0" max="100" step="1" value="0" aria-valuetext="0%">
+          </div>
+        </div>
+
+        <div class="anatomy-grid">
+          <div class="ship-3d-viewport" id="ship-3d-viewport">
+            <div class="ship-3d-hud-top">
+              <div class="cam-presets" role="group" aria-label="Ustawienia kamery 3D">
+                <button type="button" class="cam-btn" data-cam="iso" aria-pressed="true" data-i18n="anatomyCamIso">Izometria 3D</button>
+                <button type="button" class="cam-btn" data-cam="side" aria-pressed="false" data-i18n="anatomyCamSide">Profil 3D</button>
+                <button type="button" class="cam-btn" data-cam="top" aria-pressed="false" data-i18n="anatomyCamTop">Widok z góry</button>
+                <button type="button" class="cam-btn" id="cam-spin-btn" aria-pressed="false" data-i18n="anatomyCamSpin">Auto-obrót</button>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold-300); padding:0.32rem 0.72rem; border-radius:999px; background:rgba(3,12,28,0.78); border:1px solid rgba(229,198,135,0.32);">
+                DECKS 4 – 16 · 59,64 m
+              </span>
+            </div>
+
+            <div class="ship-3d-scene">
+              <div class="ship-3d-rig" id="ship-3d-rig">
+                <div class="ship-waterline-base" id="ship-waterline-base" aria-hidden="true">
+                  <span class="waterline-caption" data-i18n="anatomyWaterline">LINIA WODNA · 293,80 m × 32,20 m</span>
+                </div>
+                <div class="lift-shaft" style="--shaft-top:26%;" aria-hidden="true"></div>
+                <div class="lift-shaft" style="--shaft-top:52%;" aria-hidden="true"></div>
+                <div class="lift-shaft" style="--shaft-top:78%;" aria-hidden="true"></div>
+                <div id="ship-3d-plates"></div>
+              </div>
+            </div>
+
+            <div class="ship-3d-hud-bottom">
+              <span data-i18n="anatomyDragHint">Przeciągnij na scenie, aby obrócić 3D · Kliknij dowolny pokład, aby go wysunąć</span>
+              <span id="ship-3d-angle-readout">RX 58° · RZ -48°</span>
+            </div>
+          </div>
+
+          <aside class="anatomy-inspector" aria-live="polite">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal-300); margin-bottom:0.55rem;" data-i18n="anatomyDeckPickerTitle">
+                Wysuń poziom ze stosu 3D
+              </div>
+              <div class="anatomy-deck-pills" id="anatomy-deck-pills"></div>
+            </div>
+            <div id="anatomy-inspector-body" style="display:flex; flex-direction:column; gap:0.85rem; flex:1;"></div>
+          </aside>
+        </div>
+
+        <div class="zones-legend-grid" id="zones-legend-grid"></div>
+      </div>
+    </section>
+
+    <section class="chapter-nav-section" aria-label="Nawigacja między podstronami">
+      <nav class="chapter-nav" id="chapter-nav"></nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <svg class="footer-compass compass-ring" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" stroke-dasharray="3 6" opacity="0.65" />
+        <circle cx="60" cy="60" r="42" />
+        <polygon points="60,8 67,53 112,60 67,67 60,112 53,67 8,60 53,53" fill="currentColor" opacity="0.2" />
+        <polygon points="60,16 64,56 104,60 64,64 60,104 56,64 16,60 56,56" stroke="currentColor" />
+        <circle cx="60" cy="60" r="4" fill="currentColor" />
+      </svg>
+      <p class="footer-brand">MSC CRUISES</p>
+      <p style="margin:0; font-family:var(--font-display); font-size:1.35rem; color:var(--gold-300);" data-i18n="footerTitle">MSC POESIA · Karta Techniczna i Plany Pokładów</p>
+      <p style="margin:0; max-width:62ch; font-size:0.88rem; color:var(--text-muted);" data-i18n="footerSub">Wszystkie dane, wymiary, kategorie kabin, fotografie oraz plany pokładów opracowane w 100% na podstawie oficjalnego dokumentu MSC Cruises (Edition 05.2026 ENG).</p>
+      <div class="footer-meta-row">
+        <span>MSC POESIA</span><span>EDITION 05.2026 ENG</span><span>1.223 CABINS · 3.223 GUESTS</span><span>MSCCRUISES.COM</span>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#top" style="margin-top:0.6rem;">↑ <span data-i18n="backToTop">Wróć na mostek</span></a>
+    </div>
+  </footer>
+
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1 id="mobile-nav-title" style="margin:0; font-family:var(--font-display); font-size:1.6rem; color:var(--gold-300);">MSC POESIA</h1>
+      <button type="button" class="modal-close-btn" data-close-dialog="mobile-nav-dialog" autofocus data-i18n="modalClose">Zamknij</button>
+    </div>
+    <nav class="mobile-nav-list" aria-label="Menu mobilne">
+      <a href="index.html" data-i18n="navHome">Start</a>
+      <a href="anatomia-3d.html" aria-current="page" data-i18n="navAnatomy">Rozłożenie 3D</a>
+      <a href="dane-techniczne.html" data-i18n="navSpecs">Dane tech.</a>
+      <a href="uslugi.html" data-i18n="navServices">Usługi</a>
+      <a href="gastronomia-i-rozrywka.html" data-i18n="navVenues">Gastronomia i SPA</a>
+      <a href="yacht-club.html" data-i18n="navYachtClub">Yacht Club</a>
+      <a href="kabiny.html" data-i18n="navCabins">Kabiny</a>
+      <a href="dostepnosc.html" data-i18n="navAccessibility">Dostępność</a>
+      <a href="plany-pokladow.html" data-i18n="navDecks">Plany pokładów</a>
+    </nav>
+  </dialog>
+  <!-- Mobile Touch Quick-Navigation Dock (<= 768px) -->
+  <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Szybka nawigacja mobilna"></nav>
+</body>
+</html>

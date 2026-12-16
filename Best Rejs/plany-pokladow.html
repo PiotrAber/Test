@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pl" data-motion="running">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plany 13 pokładów i wyszukiwarka kabin — MSC POESIA | Best Rejs</title>
+  <meta name="description" content="Interaktywne plany architektoniczne wszystkich 13 pokładów pasażerskich MSC Poesia (Deck 4 Boccaccio – Deck 16 Sport, str. 13–16 PDF) z wyszukiwarką numerów kabin 5002–15025, zoomem, pełnym ekranem i legendą 9 symboli.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top" data-page="decks">
+  <a class="skip-link" href="#main-content">Przejdź do głównej treści</a>
+  <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress"></div></div>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand-link" href="index.html" aria-label="MSC Poesia — strona główna">
+        <svg class="brand-compass compass-ring" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke-dasharray="3 4" opacity="0.7" />
+          <polygon points="32,4 37,27 60,32 37,37 32,60 27,37 4,32 27,27" fill="currentColor" opacity="0.3" />
+          <polygon points="32,10 35,29 54,32 35,35 32,54 29,35 10,32 29,29" stroke="currentColor" />
+          <circle cx="32" cy="32" r="3" fill="currentColor" />
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-title">MSC POESIA</span>
+          <span class="brand-sub" data-i18n="brandTag">BEST REJS · 05.2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Podstrony serwisu MSC Poesia">
+        <a href="anatomia-3d.html" data-i18n="navAnatomy">Rozłożenie 3D</a>
+        <a href="dane-techniczne.html" data-i18n="navSpecs">Dane tech.</a>
+        <a href="uslugi.html" data-i18n="navServices">Usługi</a>
+        <a href="gastronomia-i-rozrywka.html" data-i18n="navVenues">Gastronomia i SPA</a>
+        <a href="yacht-club.html" data-i18n="navYachtClub">Yacht Club</a>
+        <a href="kabiny.html" data-i18n="navCabins">Kabiny</a>
+        <a href="dostepnosc.html" data-i18n="navAccessibility">Dostępność</a>
+        <a href="plany-pokladow.html" aria-current="page" data-i18n="navDecks">Plany pokładów</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="ctrl-pill motion-pill" id="motion-toggle-btn" aria-label="Wstrzymaj lub wznów animacje">
+          <span aria-hidden="true" id="motion-toggle-icon">⏸</span>
+          <span id="motion-toggle-label" data-i18n="pauseMotion">Wstrzymaj ruch</span>
+        </button>
+        <button type="button" class="ctrl-pill lang-pill" id="lang-toggle-btn" aria-label="Zmień język PL / EN">
+          <span id="lang-toggle-label">PL → EN</span>
+        </button>
+        <button type="button" class="ctrl-pill mobile-menu-btn" id="mobile-menu-open" aria-label="Otwórz menu nawigacji">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="decks-heading">
+      <div class="page-hero-inner">
+        <div>
+          <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+            <a href="index.html" data-i18n="breadcrumbHome">Start</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="navDecks">Plany pokładów</span>
+          </nav>
+          <div class="eyebrow" data-i18n="decksEyebrow">STRONY 13–16 · INTERAKTYWNE PLANY ARCHITEKTONICZNE</div>
+          <h1 class="page-hero-title" id="decks-heading" data-i18n="decksTitle">Plany wszystkich 13 pokładów pasażerskich</h1>
+          <p class="page-hero-lead" data-i18n="decksLead">
+            Wyszukaj dowolny numer kabiny (np. 15003, 11001, 8037, 5011) lub nazwę lokalu, przełączaj pokłady od Boccaccio 4 po Sport 16, powiększaj i przesuwaj oryginalne plany w wysokiej rozdzielczości.
+          </p>
+        </div>
+        <div class="page-hero-badges">
+          <span class="hero-stat-badge">DECK 4 – DECK 16</span>
+          <span class="hero-stat-badge">KABINY 5002 – 15025</span>
+          <span class="hero-stat-badge">LEGENDA 9 SYMBOLI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="decks">
+      <div class="container">
+        <form class="cabin-finder-bar" id="cabin-finder-form">
+          <label for="cabin-finder-input" data-i18n="cabinFinderLabel">Wyszukiwarka kabin i miejsc na planach</label>
+          <input type="search" id="cabin-finder-input" class="cabin-finder-input" placeholder="Wpisz numer kabiny (np. 15003, 9112, 5063) lub miejsce (np. Spa, Teatro)...">
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="cabinFinderBtn">Znajdź</button>
+          <div class="cabin-finder-result" id="cabin-finder-result" aria-live="polite"></div>
+        </form>
+
+        <div class="deck-explorer-layout">
+          <aside class="deck-stack" aria-label="Lista pokładów pasażerskich">
+            <h2 class="deck-stack-title" data-i18n="deckStackTitle">Wybierz pokład</h2>
+            <div class="deck-stack-list" id="deck-selector-list"></div>
+          </aside>
+
+          <div class="blueprint-stage-card">
+            <div class="blueprint-toolbar">
+              <div class="blueprint-title-group">
+                <h2 id="active-deck-title" style="margin:0; font-family:var(--font-display); font-size:1.55rem; color:var(--gold-300); letter-spacing:0.06em;">DECK 13 · FOSCOLO</h2>
+                <p id="active-deck-subtitle"></p>
+              </div>
+              <div class="blueprint-controls">
+                <button type="button" class="bp-btn" id="bp-zoom-out" data-i18n="zoomOut">Pomniejsz</button>
+                <button type="button" class="bp-btn" id="bp-zoom-reset" data-i18n="zoomReset">Dopasuj</button>
+                <button type="button" class="bp-btn" id="bp-zoom-in" data-i18n="zoomIn">Powiększ</button>
+                <button type="button" class="bp-btn" id="bp-rotate" data-i18n="rotateView">Widok poziomy / pionowy</button>
+                <button type="button" class="bp-btn" id="bp-fullscreen" data-i18n="fullscreenPlan">Pełny ekran</button>
+              </div>
+            </div>
+
+            <div class="blueprint-canvas-wrap" id="blueprint-canvas-wrap" tabindex="0" aria-label="Interaktywny plan pokładu — przewijaj lub powiększaj">
+              <span class="deck-orientation-tag" data-i18n="bowLabel">DZIÓB (BOW)</span>
+              <div class="blueprint-img-holder" id="blueprint-img-holder">
+                <img id="active-deck-img" src="assets/decks/deck-13-foscolo.png" alt="Plan pokładu 13 Foscolo MSC Poesia">
+              </div>
+              <span class="deck-orientation-tag" data-i18n="sternLabel">RUFA (STERN)</span>
+            </div>
+          </div>
+
+          <aside class="deck-info-aside">
+            <div class="deck-info-box">
+              <h3 style="margin:0 0 0.75rem; font-family:var(--font-mono); font-size:0.76rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal-300);" data-i18n="deckSpacesTitle">Główne strefy i udogodnienia na tym pokładzie</h3>
+              <ul class="deck-highlights-list" id="active-deck-highlights"></ul>
+            </div>
+
+            <div class="deck-info-box" id="active-deck-cabins-box">
+              <h3 style="margin:0 0 0.75rem; font-family:var(--font-mono); font-size:0.76rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal-300);" data-i18n="deckCabinsRangeTitle">Zakres numeracji i kategorie kabin</h3>
+              <div id="active-deck-cabin-range" style="font-family:var(--font-mono); font-size:0.95rem; color:var(--gold-300); font-weight:700;"></div>
+              <div class="deck-cat-chips" id="active-deck-cat-chips"></div>
+            </div>
+
+            <div class="deck-info-box">
+              <h3 style="margin:0 0 0.75rem; font-family:var(--font-mono); font-size:0.76rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal-300);" data-i18n="deckLegendTitle">Legenda symboli na planach pokładów</h3>
+              <ul class="legend-symbols-list" id="deck-legend-list"></ul>
+            </div>
+          </aside>
+        </div>
+
+        <div class="all-decks-strip reveal">
+          <h2 style="margin:0 0 1rem; font-family:var(--font-display); font-size:1.55rem; color:var(--gold-300);" data-i18n="deckAllStripTitle">Szybki podgląd wszystkich 13 pokładów (Deck 4 – Deck 16)</h2>
+          <div class="deck-thumbs-row" id="all-decks-thumbs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-nav-section" aria-label="Nawigacja między podstronami">
+      <nav class="chapter-nav" id="chapter-nav"></nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <svg class="footer-compass compass-ring" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" stroke-dasharray="3 6" opacity="0.65" />
+        <circle cx="60" cy="60" r="42" />
+        <polygon points="60,8 67,53 112,60 67,67 60,112 53,67 8,60 53,53" fill="currentColor" opacity="0.2" />
+        <polygon points="60,16 64,56 104,60 64,64 60,104 56,64 16,60 56,56" stroke="currentColor" />
+        <circle cx="60" cy="60" r="4" fill="currentColor" />
+      </svg>
+      <p class="footer-brand">MSC CRUISES</p>
+      <p style="margin:0; font-family:var(--font-display); font-size:1.35rem; color:var(--gold-300);" data-i18n="footerTitle">MSC POESIA · Karta Techniczna i Plany Pokładów</p>
+      <p style="margin:0; max-width:62ch; font-size:0.88rem; color:var(--text-muted);" data-i18n="footerSub">Wszystkie dane, wymiary, kategorie kabin, fotografie oraz plany pokładów opracowane w 100% na podstawie oficjalnego dokumentu MSC Cruises (Edition 05.2026 ENG).</p>
+      <div class="footer-meta-row">
+        <span>MSC POESIA</span><span>EDITION 05.2026 ENG</span><span>1.223 CABINS · 3.223 GUESTS</span><span>MSCCRUISES.COM</span>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#top" style="margin-top:0.6rem;">↑ <span data-i18n="backToTop">Wróć na mostek</span></a>
+    </div>
+  </footer>
+
+  <dialog id="deck-modal" class="fullscreen-deck-dialog" closedby="any" aria-labelledby="deck-modal-title">
+    <div class="modal-header">
+      <div><h1 class="modal-title" id="deck-modal-title">DECK PLAN</h1></div>
+      <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="bp-btn" id="modal-deck-prev">←</button>
+        <button type="button" class="bp-btn" id="modal-deck-next">→</button>
+        <button type="button" class="bp-btn" id="modal-zoom-out">−</button>
+        <button type="button" class="bp-btn" id="modal-zoom-in">+</button>
+        <button type="button" class="modal-close-btn" data-close-dialog="deck-modal" autofocus data-i18n="modalClose">Zamknij</button>
+      </div>
+    </div>
+    <div class="fullscreen-deck-canvas" id="fullscreen-deck-canvas">
+      <img id="modal-deck-img" src="assets/decks/deck-13-foscolo.png" alt="Pełnoekranowy plan pokładu MSC Poesia">
+    </div>
+  </dialog>
+
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1 id="mobile-nav-title" style="margin:0; font-family:var(--font-display); font-size:1.6rem; color:var(--gold-300);">MSC POESIA</h1>
+      <button type="button" class="modal-close-btn" data-close-dialog="mobile-nav-dialog" autofocus data-i18n="modalClose">Zamknij</button>
+    </div>
+    <nav class="mobile-nav-list" aria-label="Menu mobilne">
+      <a href="index.html" data-i18n="navHome">Start</a>
+      <a href="anatomia-3d.html" data-i18n="navAnatomy">Rozłożenie 3D</a>
+      <a href="dane-techniczne.html" data-i18n="navSpecs">Dane tech.</a>
+      <a href="uslugi.html" data-i18n="navServices">Usługi</a>
+      <a href="gastronomia-i-rozrywka.html" data-i18n="navVenues">Gastronomia i SPA</a>
+      <a href="yacht-club.html" data-i18n="navYachtClub">Yacht Club</a>
+      <a href="kabiny.html" data-i18n="navCabins">Kabiny</a>
+      <a href="dostepnosc.html" data-i18n="navAccessibility">Dostępność</a>
+      <a href="plany-pokladow.html" aria-current="page" data-i18n="navDecks">Plany pokładów</a>
+    </nav>
+  </dialog>
+  <!-- Mobile Touch Quick-Navigation Dock (<= 768px) -->
+  <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Szybka nawigacja mobilna"></nav>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pl" data-motion="running">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MSC POESIA — Karta Techniczna i Plany Pokładów | Best Rejs</title>
+  <meta name="description" content="Interaktywny przewodnik po statku MSC Poesia (Edition 05.2026 ENG) podzielony na 9 dedykowanych podstron: rozłożenie 3D, dane techniczne, usługi, 48 przestrzeni, MSC Yacht Club, 15 kategorii kabin, dostępność i plany 13 pokładów.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top" data-page="home">
+  <a class="skip-link" href="#main-content">Przejdź do głównej treści</a>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress"></div>
+  </div>
+
+  <!-- Brief Opening Compass Curtain (shown once per session on Start) -->
+  <div class="compass-curtain" id="compass-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <svg class="curtain-compass" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="60" cy="60" r="54" stroke-dasharray="4 6" opacity="0.6" />
+        <circle cx="60" cy="60" r="42" opacity="0.9" />
+        <polygon points="60,8 68,52 112,60 68,68 60,112 52,68 8,60 52,52" fill="currentColor" opacity="0.22" />
+        <polygon points="60,16 65,55 104,60 65,65 60,104 55,65 16,60 55,55" stroke="currentColor" fill="none" />
+        <circle cx="60" cy="60" r="5" fill="currentColor" />
+      </svg>
+      <div class="curtain-brand">MSC POESIA</div>
+      <div class="curtain-sub">TECHNICAL SHEET · 05.2026</div>
+    </div>
+  </div>
+
+  <!-- Shared Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand-link" href="index.html" aria-current="page" aria-label="MSC Poesia — strona główna">
+        <svg class="brand-compass compass-ring" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke-dasharray="3 4" opacity="0.7" />
+          <polygon points="32,4 37,27 60,32 37,37 32,60 27,37 4,32 27,27" fill="currentColor" opacity="0.3" />
+          <polygon points="32,10 35,29 54,32 35,35 32,54 29,35 10,32 29,29" stroke="currentColor" />
+          <circle cx="32" cy="32" r="3" fill="currentColor" />
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-title">MSC POESIA</span>
+          <span class="brand-sub" data-i18n="brandTag">BEST REJS · 05.2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Podstrony serwisu MSC Poesia">
+        <a href="anatomia-3d.html" data-i18n="navAnatomy">Rozłożenie 3D</a>
+        <a href="dane-techniczne.html" data-i18n="navSpecs">Dane tech.</a>
+        <a href="uslugi.html" data-i18n="navServices">Usługi</a>
+        <a href="gastronomia-i-rozrywka.html" data-i18n="navVenues">Gastronomia i SPA</a>
+        <a href="yacht-club.html" data-i18n="navYachtClub">Yacht Club</a>
+        <a href="kabiny.html" data-i18n="navCabins">Kabiny</a>
+        <a href="dostepnosc.html" data-i18n="navAccessibility">Dostępność</a>
+        <a href="plany-pokladow.html" data-i18n="navDecks">Plany pokładów</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="ctrl-pill motion-pill" id="motion-toggle-btn" aria-label="Wstrzymaj lub wznów animacje">
+          <span aria-hidden="true" id="motion-toggle-icon">⏸</span>
+          <span id="motion-toggle-label" data-i18n="pauseMotion">Wstrzymaj ruch</span>
+        </button>
+        <button type="button" class="ctrl-pill lang-pill" id="lang-toggle-btn" aria-label="Zmień język PL / EN">
+          <span id="lang-toggle-label">PL → EN</span>
+        </button>
+        <button type="button" class="ctrl-pill mobile-menu-btn" id="mobile-menu-open" aria-label="Otwórz menu nawigacji">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1.1: Fullscreen Hero (PDF Page 1) -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-bg-photo" src="assets/photos/hero-msc-poesia.jpg" alt="Statek wycieczkowy MSC Poesia płynący po spokojnym morzu" fetchpriority="high">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <canvas id="ocean-canvas" aria-hidden="true"></canvas>
+
+      <svg class="hero-compass-ornament" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+        <g class="compass-ring">
+          <circle cx="200" cy="200" r="186" stroke-width="1" stroke-dasharray="2 8" />
+          <circle cx="200" cy="200" r="168" stroke-width="1.2" opacity="0.8" />
+          <circle cx="200" cy="200" r="140" stroke-width="0.8" stroke-dasharray="10 10" />
+          <path d="M200 10 L200 45 M200 355 L200 390 M10 200 L45 200 M355 200 L390 200" stroke-width="2" />
+        </g>
+        <g class="compass-ring-reverse">
+          <polygon points="200,48 218,182 352,200 218,218 200,352 182,218 48,200 182,182" stroke-width="1.2" fill="currentColor" fill-opacity="0.06" />
+          <polygon points="94,94 190,175 306,94 225,190 306,306 210,225 94,306 175,210" stroke-width="0.9" opacity="0.65" />
+          <circle cx="200" cy="200" r="24" stroke-width="1.5" />
+        </g>
+      </svg>
+
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="live-dot ambient-anim" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">OFICJALNA KARTA TECHNICZNA · WYDANIE 05.2026</span>
+          </div>
+          <h1 class="hero-title" id="hero-heading" data-i18n="heroTitle">MSC POESIA</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Poezja morskiej elegancji — kompletna specyfikacja techniczna, 15 kategorii kabin, ekskluzywny MSC Yacht Club oraz interaktywne plany wszystkich 13 pokładów pasażerskich.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary gold-shimmer" href="anatomia-3d.html" data-i18n="heroCtaAnatomy">Rozłóż statek 3D</a>
+            <a class="btn btn-gold gold-shimmer" href="plany-pokladow.html" data-i18n="heroCtaDecks">Eksploruj plany pokładów</a>
+            <a class="btn btn-ghost" href="kabiny.html" data-i18n="heroCtaCabins">Przeglądaj 15 kategorii kabin</a>
+          </div>
+        </div>
+
+        <div class="hero-hud-grid" aria-label="Kluczowe parametry MSC Poesia">
+          <div class="hud-chip floating-chip">
+            <div class="hud-value"><span data-count="293.8" data-decimals="2">293,80</span><span class="hud-unit">m</span></div>
+            <div class="hud-label" data-i18n="kpiLength">Długość całkowita</div>
+          </div>
+          <div class="hud-chip floating-chip">
+            <div class="hud-value"><span data-count="92627" data-decimals="0">92.627</span><span class="hud-unit">GT</span></div>
+            <div class="hud-label" data-i18n="kpiTonnage">Tonaż brutto (GT)</div>
+          </div>
+          <div class="hud-chip floating-chip">
+            <div class="hud-value"><span data-count="3223" data-decimals="0">3.223</span></div>
+            <div class="hud-label" data-i18n="kpiGuests">Pasażerowie</div>
+          </div>
+          <div class="hud-chip floating-chip">
+            <div class="hud-value"><span data-count="1223" data-decimals="0">1.223</span></div>
+            <div class="hud-label" data-i18n="kpiCabins">Kabiny (w tym 17 H)</div>
+          </div>
+          <div class="hud-chip floating-chip">
+            <div class="hud-value"><span data-count="23" data-decimals="0">23</span><span class="hud-unit">kn</span></div>
+            <div class="hud-label" data-i18n="kpiSpeed">Prędkość maks.</div>
+          </div>
+          <div class="hud-chip floating-chip">
+            <div class="hud-value"><span data-count="16" data-decimals="0">16</span><span class="hud-unit">/ 13</span></div>
+            <div class="hud-label" data-i18n="kpiDecks">Pokłady (13 dla gości)</div>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll-cue" href="#portal-hub">
+        <span aria-hidden="true">↓</span>
+        <span data-i18n="scrollCue">Przewiń w dół, aby odkryć statek</span>
+      </a>
+    </section>
+
+    <!-- Section 1.2: Clickable 13-Deck Kinetic Marquee -->
+    <div class="marquee-band" aria-label="Szybkie linki do wszystkich 13 pokładów">
+      <div class="marquee-track" id="deck-marquee-track"></div>
+    </div>
+
+    <!-- Section 1.3 & 1.4: 8 Dedicated Subpages Portal Hub + Instant Cabin/Venue Jump Bar -->
+    <section class="section section-dark" id="portal-hub" aria-labelledby="hub-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="eyebrow" data-i18n="hubEyebrow">PRZEWODNIK PO SERWISIE · 8 DEDYKOWANYCH PODSTRON</div>
+          <h2 class="section-title" id="hub-heading" data-i18n="hubTitle">Odkryj kartę techniczną MSC Poesia rozdział po rozdziale</h2>
+          <p class="section-lead" data-i18n="hubLead">
+            Każda sekcja dokumentu PDF (strony 1–17) ma teraz własną, przejrzystą podstronę z interaktywnymi narzędziami, fotografiami i głębokim linkowaniem między pokładami i kabinami.
+          </p>
+        </header>
+
+        <div class="hub-grid reveal" id="home-hub-grid"></div>
+
+        <!-- Instant Cabin / Venue Lookup -> plany-pokladow.html?q=... -->
+        <div class="home-jump-card reveal">
+          <div>
+            <div class="eyebrow" data-i18n="homeJumpEyebrow">SZYBKA NAWIGACJA POKŁADOWA</div>
+            <h3 style="margin:0 0 0.5rem; font-family:var(--font-display); font-size:1.85rem; color:var(--gold-300);" data-i18n="homeJumpTitle">
+              Znajdź dowolną kabinę lub lokal na MSC Poesia
+            </h3>
+            <p style="margin:0; font-size:0.92rem; color:var(--text-muted);" data-i18n="homeJumpLead">
+              Wpisz numer kabiny (np. 15003, 9112, 8001, 5063) albo nazwę przestrzeni (np. Teatro, Spa, Butcher’s Cut, Barber) — przeniesiemy Cię bezpośrednio na właściwy plan pokładu.
+            </p>
+          </div>
+          <form class="home-jump-form" id="home-jump-form">
+            <label for="home-jump-input" class="sr-only" data-i18n="cabinFinderLabel">Wyszukiwarka kabin i miejsc</label>
+            <input type="search" id="home-jump-input" placeholder="Wpisz numer kabiny (np. 15003, 9112, 5063) lub miejsce (np. Spa, Teatro)...">
+            <button type="submit" class="btn btn-primary gold-shimmer" data-i18n="homeJumpBtn">Pokaż na planie pokładu →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <svg class="footer-compass compass-ring" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" stroke-dasharray="3 6" opacity="0.65" />
+        <circle cx="60" cy="60" r="42" />
+        <polygon points="60,8 67,53 112,60 67,67 60,112 53,67 8,60 53,53" fill="currentColor" opacity="0.2" />
+        <polygon points="60,16 64,56 104,60 64,64 60,104 56,64 16,60 56,56" stroke="currentColor" />
+        <circle cx="60" cy="60" r="4" fill="currentColor" />
+      </svg>
+      <p class="footer-brand">MSC CRUISES</p>
+      <p style="margin:0; font-family:var(--font-display); font-size:1.35rem; color:var(--gold-300);" data-i18n="footerTitle">MSC POESIA · Karta Techniczna i Plany Pokładów</p>
+      <p style="margin:0; max-width:62ch; font-size:0.88rem; color:var(--text-muted);" data-i18n="footerSub">Wszystkie dane, wymiary, kategorie kabin, fotografie oraz plany pokładów opracowane w 100% na podstawie oficjalnego dokumentu MSC Cruises (Edition 05.2026 ENG).</p>
+      <div class="footer-meta-row">
+        <span>MSC POESIA</span>
+        <span>EDITION 05.2026 ENG</span>
+        <span>1.223 CABINS · 3.223 GUESTS</span>
+        <span>MSCCRUISES.COM</span>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#top" style="margin-top:0.6rem;">↑ <span data-i18n="backToTop">Wróć na mostek</span></a>
+    </div>
+  </footer>
+
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1 id="mobile-nav-title" style="margin:0; font-family:var(--font-display); font-size:1.6rem; color:var(--gold-300);">MSC POESIA</h1>
+      <button type="button" class="modal-close-btn" data-close-dialog="mobile-nav-dialog" autofocus data-i18n="modalClose">Zamknij</button>
+    </div>
+    <nav class="mobile-nav-list" aria-label="Menu mobilne">
+      <a href="index.html" aria-current="page" data-i18n="navHome">Start</a>
+      <a href="anatomia-3d.html" data-i18n="navAnatomy">Rozłożenie 3D</a>
+      <a href="dane-techniczne.html" data-i18n="navSpecs">Dane tech.</a>
+      <a href="uslugi.html" data-i18n="navServices">Usługi</a>
+      <a href="gastronomia-i-rozrywka.html" data-i18n="navVenues">Gastronomia i SPA</a>
+      <a href="yacht-club.html" data-i18n="navYachtClub">Yacht Club</a>
+      <a href="kabiny.html" data-i18n="navCabins">Kabiny</a>
+      <a href="dostepnosc.html" data-i18n="navAccessibility">Dostępność</a>
+      <a href="plany-pokladow.html" data-i18n="navDecks">Plany pokładów</a>
+    </nav>
+  </dialog>
+  <!-- Mobile Touch Quick-Navigation Dock (<= 768px) -->
+  <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Szybka nawigacja mobilna"></nav>
+</body>
+</html>

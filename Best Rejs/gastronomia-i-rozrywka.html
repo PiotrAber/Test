@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pl" data-motion="running">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gastronomia, Rozrywka, SPA i Sport — MSC POESIA | Best Rejs</title>
+  <meta name="description" content="Katalog wszystkich 48 przestrzeni publicznych MSC Poesia (str. 4–5 karty PDF): restauracje, bary, sklepy, rozrywka, kluby dziecięce, MSC Aurea Spa 1.160 m², sport, baseny oraz galeria 20 fotografii.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top" data-page="venues">
+  <a class="skip-link" href="#main-content">Przejdź do głównej treści</a>
+  <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress"></div></div>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand-link" href="index.html" aria-label="MSC Poesia — strona główna">
+        <svg class="brand-compass compass-ring" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke-dasharray="3 4" opacity="0.7" />
+          <polygon points="32,4 37,27 60,32 37,37 32,60 27,37 4,32 27,27" fill="currentColor" opacity="0.3" />
+          <polygon points="32,10 35,29 54,32 35,35 32,54 29,35 10,32 29,29" stroke="currentColor" />
+          <circle cx="32" cy="32" r="3" fill="currentColor" />
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-title">MSC POESIA</span>
+          <span class="brand-sub" data-i18n="brandTag">BEST REJS · 05.2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Podstrony serwisu MSC Poesia">
+        <a href="anatomia-3d.html" data-i18n="navAnatomy">Rozłożenie 3D</a>
+        <a href="dane-techniczne.html" data-i18n="navSpecs">Dane tech.</a>
+        <a href="uslugi.html" data-i18n="navServices">Usługi</a>
+        <a href="gastronomia-i-rozrywka.html" aria-current="page" data-i18n="navVenues">Gastronomia i SPA</a>
+        <a href="yacht-club.html" data-i18n="navYachtClub">Yacht Club</a>
+        <a href="kabiny.html" data-i18n="navCabins">Kabiny</a>
+        <a href="dostepnosc.html" data-i18n="navAccessibility">Dostępność</a>
+        <a href="plany-pokladow.html" data-i18n="navDecks">Plany pokładów</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="ctrl-pill motion-pill" id="motion-toggle-btn" aria-label="Wstrzymaj lub wznów animacje">
+          <span aria-hidden="true" id="motion-toggle-icon">⏸</span>
+          <span id="motion-toggle-label" data-i18n="pauseMotion">Wstrzymaj ruch</span>
+        </button>
+        <button type="button" class="ctrl-pill lang-pill" id="lang-toggle-btn" aria-label="Zmień język PL / EN">
+          <span id="lang-toggle-label">PL → EN</span>
+        </button>
+        <button type="button" class="ctrl-pill mobile-menu-btn" id="mobile-menu-open" aria-label="Otwórz menu nawigacji">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero page-hero-ivory" aria-labelledby="venues-heading">
+      <div class="page-hero-inner">
+        <div>
+          <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+            <a href="index.html" data-i18n="breadcrumbHome">Start</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="navVenues">Gastronomia i SPA</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--teal-500);" data-i18n="venuesEyebrow">STRONY 4–5 · GASTRONOMIA, ROZRYWKA, SPA I SPORT</div>
+          <h1 class="page-hero-title" id="venues-heading" data-i18n="venuesTitle">Restauracje, bary, sklepy, rozrywka, SPA i baseny</h1>
+          <p class="page-hero-lead" data-i18n="venuesLead">
+            Kompletny katalog wszystkich przestrzeni publicznych MSC Poesia — z dokładną liczbą miejsc, powierzchnią w m², przypisaniem do pokładu oraz wyszukiwarką.
+          </p>
+        </div>
+        <div class="page-hero-badges">
+          <span class="hero-stat-badge">48 PRZESTRZENI</span>
+          <span class="hero-stat-badge">1.160 m² MSC AUREA SPA</span>
+          <span class="hero-stat-badge">20 FOTOGRAFII</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ivory" id="venues">
+      <div class="container">
+        <div class="tablist-scroller" id="venue-tablist" role="tablist" aria-label="Kategorie przestrzeni publicznych"></div>
+
+        <div class="venues-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="venue-search" aria-label="Szukaj lokalu" placeholder="Szukaj przestrzeni, baru, restauracji, sklepu lub pokładu...">
+          </div>
+
+          <select class="deck-filter-select" id="venue-deck-filter" aria-label="Filtruj według pokładu"></select>
+
+          <div class="venue-stats-pills" aria-live="polite">
+            <span class="stat-pill"><span data-i18n="venuesCountLabel">Wyświetlane miejsca</span><strong id="stat-venues-count">48</strong></span>
+            <span class="stat-pill"><span data-i18n="totalSeatsLabel">Suma miejsc (widoczne)</span><strong id="stat-venues-seats">0</strong></span>
+            <span class="stat-pill"><span data-i18n="totalAreaLabel">Suma powierzchni (widoczne)</span><strong id="stat-venues-area">0 m²</strong></span>
+          </div>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="venues-table-cap">
+          <table class="data-table" id="venues-table">
+            <caption id="venues-table-cap">Katalog przestrzeni MSC Poesia</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="colName">Nazwa</th>
+                <th scope="col" data-i18n="colUse">Przeznaczenie</th>
+                <th scope="col" data-i18n="colSeats">Miejsca</th>
+                <th scope="col" data-i18n="colSurface">Powierzchnia (m²)</th>
+                <th scope="col" data-i18n="colDeck">Pokład</th>
+              </tr>
+            </thead>
+            <tbody id="venues-table-body"></tbody>
+          </table>
+        </div>
+        <p class="footnote-note" data-i18n="dutyFreeNote">* W zależności od trasy rejsu oraz obowiązujących przepisów prawa.</p>
+
+        <!-- Page 5 Wellness, Pools & Family Triptych -->
+        <div class="gallery-section-head reveal">
+          <div class="eyebrow" data-i18n="venuesWellnessEyebrow">STRONA 5 · WELLNESS, RODZINA I SPORT</div>
+          <h2 class="section-title" style="font-size:clamp(1.75rem,3vw,2.5rem);" data-i18n="venuesWellnessTitle">Strefy relaksu, baseny, kluby dziecięce i fitness</h2>
+          <p class="section-lead" data-i18n="venuesWellnessLead">
+            MSC Aurea Spa (1.160 m² na pokładzie 13 Foscolo), strefy basenowe Coral Bay i Cayo Levantado, solarium Top 15 oraz kompleks rodzinno-sportowy na pokładach 14 i 16.
+          </p>
+        </div>
+
+        <div class="photo-triptych reveal">
+          <button type="button" class="photo-tile" data-lightbox-src="assets/photos/msc-aurea-spa.jpg" data-lightbox-title="MSC AUREA SPA · 1.160 m² · Deck 13 Foscolo">
+            <img src="assets/photos/msc-aurea-spa.jpg" alt="MSC Aurea Spa na pokładzie 13 Foscolo" loading="lazy">
+            <span class="photo-tile-caption"><span class="photo-tile-title">MSC AUREA SPA · 1.160 m²</span><span class="photo-tile-deck">13 Foscolo</span></span>
+          </button>
+          <button type="button" class="photo-tile" data-lightbox-src="assets/photos/cayo-levantado.jpg" data-lightbox-title="CAYO LEVANTADO · 1.300 m² · Deck 13 Foscolo">
+            <img src="assets/photos/cayo-levantado.jpg" alt="Strefa basenowa Cayo Levantado" loading="lazy">
+            <span class="photo-tile-caption"><span class="photo-tile-title">CAYO LEVANTADO · 1.300 m²</span><span class="photo-tile-deck">13 Foscolo</span></span>
+          </button>
+          <button type="button" class="photo-tile" data-lightbox-src="assets/photos/mini-juniors-club.jpg" data-lightbox-title="MINI & JUNIORS CLUB · Deck 14 Pascoli">
+            <img src="assets/photos/mini-juniors-club.jpg" alt="Mini & Juniors Club na pokładzie 14 Pascoli" loading="lazy">
+            <span class="photo-tile-caption"><span class="photo-tile-title">MINI &amp; JUNIORS CLUB</span><span class="photo-tile-deck">14 Pascoli</span></span>
+          </button>
+        </div>
+
+        <!-- Complete 20-Photo Gallery -->
+        <div class="gallery-section-head reveal">
+          <div class="eyebrow" data-i18n="galleryEyebrow">GALERIA WNĘTRZ Z KARTY TECHNICZNEJ</div>
+          <h2 class="section-title" style="font-size:clamp(1.75rem,3vw,2.5rem);" data-i18n="galleryTitle">Odkryj przestrzenie MSC Poesia</h2>
+          <p class="section-lead" data-i18n="galleryLead">
+            Autentyczne fotografie z oficjalnej karty technicznej statku — kliknij dowolne zdjęcie, aby otworzyć pełny podgląd.
+          </p>
+        </div>
+        <div class="gallery-grid reveal" id="photo-gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="chapter-nav-section" aria-label="Nawigacja między podstronami">
+      <nav class="chapter-nav" id="chapter-nav"></nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <svg class="footer-compass compass-ring" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" stroke-dasharray="3 6" opacity="0.65" />
+        <circle cx="60" cy="60" r="42" />
+        <polygon points="60,8 67,53 112,60 67,67 60,112 53,67 8,60 53,53" fill="currentColor" opacity="0.2" />
+        <polygon points="60,16 64,56 104,60 64,64 60,104 56,64 16,60 56,56" stroke="currentColor" />
+        <circle cx="60" cy="60" r="4" fill="currentColor" />
+      </svg>
+      <p class="footer-brand">MSC CRUISES</p>
+      <p style="margin:0; font-family:var(--font-display); font-size:1.35rem; color:var(--gold-300);" data-i18n="footerTitle">MSC POESIA · Karta Techniczna i Plany Pokładów</p>
+      <p style="margin:0; max-width:62ch; font-size:0.88rem; color:var(--text-muted);" data-i18n="footerSub">Wszystkie dane, wymiary, kategorie kabin, fotografie oraz plany pokładów opracowane w 100% na podstawie oficjalnego dokumentu MSC Cruises (Edition 05.2026 ENG).</p>
+      <div class="footer-meta-row">
+        <span>MSC POESIA</span><span>EDITION 05.2026 ENG</span><span>1.223 CABINS · 3.223 GUESTS</span><span>MSCCRUISES.COM</span>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#top" style="margin-top:0.6rem;">↑ <span data-i18n="backToTop">Wróć na mostek</span></a>
+    </div>
+  </footer>
+
+  <dialog id="lightbox-modal" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-modal-title">
+    <div class="modal-header">
+      <h1 class="modal-title" id="lightbox-modal-title">Photo</h1>
+      <button type="button" class="modal-close-btn" data-close-dialog="lightbox-modal" autofocus data-i18n="modalClose">Zamknij</button>
+    </div>
+    <div class="modal-body" style="text-align:center;"><img id="lightbox-img" src="" alt=""></div>
+  </dialog>
+
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1 id="mobile-nav-title" style="margin:0; font-family:var(--font-display); font-size:1.6rem; color:var(--gold-300);">MSC POESIA</h1>
+      <button type="button" class="modal-close-btn" data-close-dialog="mobile-nav-dialog" autofocus data-i18n="modalClose">Zamknij</button>
+    </div>
+    <nav class="mobile-nav-list" aria-label="Menu mobilne">
+      <a href="index.html" data-i18n="navHome">Start</a>
+      <a href="anatomia-3d.html" data-i18n="navAnatomy">Rozłożenie 3D</a>
+      <a href="dane-techniczne.html" data-i18n="navSpecs">Dane tech.</a>
+      <a href="uslugi.html" data-i18n="navServices">Usługi</a>
+      <a href="gastronomia-i-rozrywka.html" aria-current="page" data-i18n="navVenues">Gastronomia i SPA</a>
+      <a href="yacht-club.html" data-i18n="navYachtClub">Yacht Club</a>
+      <a href="kabiny.html" data-i18n="navCabins">Kabiny</a>
+      <a href="dostepnosc.html" data-i18n="navAccessibility">Dostępność</a>
+      <a href="plany-pokladow.html" data-i18n="navDecks">Plany pokładów</a>
+    </nav>
+  </dialog>
+  <!-- Mobile Touch Quick-Navigation Dock (<= 768px) -->
+  <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Szybka nawigacja mobilna"></nav>
+</body>
+</html>
